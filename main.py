@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Write the The AI's Secret Diary: One Brutally Honest Line entry to /output/entry.txt."""
+"""Emit the final The AI's Secret Diary: One Brutally Honest Line entry text to /output/entry.txt."""
 import os
 
 ENTRY = (
