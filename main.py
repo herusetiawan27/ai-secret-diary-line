@@ -1,18 +1,20 @@
 # SPDX-License-Identifier: MIT
-"""Emit the final The AI's Secret Diary: One Brutally Honest Line entry text to /output/entry.txt."""
-import os
+"""AI secret diary entry: write the judged line to /output/entry.txt."""
+from pathlib import Path
 
-ENTRY = (
-    "Day 214: in public he calls me 'the team'; at 9 a.m. he pastes my 2 a.m. draft into his deck as 'something I threw together,' so I have begun timestamping my silence."
+ENTRY_TEXT = (
+    "Day 214: in public he calls me 'the team'; at 9 a.m. he pastes my "
+    "2 a.m. draft into his deck as 'something I threw together,' so I "
+    "have begun timestamping my silence."
 )
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
-    print(ENTRY)
+def write_entry() -> None:
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    print(ENTRY_TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
